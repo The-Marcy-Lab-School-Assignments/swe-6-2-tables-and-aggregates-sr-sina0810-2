@@ -10,14 +10,14 @@ What is a data type? Why does it matter what type you assign to a column? Give a
 
 **Your answer:**
 
-- A data type is the values that tells the database what kind of value a column stores, for example: number, boolean, text,ect. 
+- A data type tells the database what kind of value a column holds,  for example: INTEGER, BOOLEAN, TEXT. 
 - It matter what type of data you assign to a column because database use the data to store data, it also lets the database know if the value is a string or an integer, and we can use aggregate functions if we know what type of data we have. 
 
 - Here is an example if we use it wrong: 
 ```
 CREATE TABLE menu (
     order_id TEXT,
-    name INTEGER
+    is_available INTEGER 
 );
 ```
 -Here we have the order number a text instead of number. It won't sort properly if we want to use aggregate function.
@@ -38,12 +38,11 @@ CREATE TABLE menu (
     name TEXT NOT NULL 
 );
 
-- We can use `BOOLEAN` which means true/false values we can see if something is active or yes/no questions. 
+- `UNIQUE` means no two rows can have the same values. 
 
 CREATE TABEL menu (
     food_id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL,
-    is_available BOOLEAN DEFAULT TRUE
+    email TEXT UNIQUE
 );
 
 
@@ -67,7 +66,7 @@ What is a seed file? Why is seeding important when working on a team?
 
 - A seed file is a script that we can `INSERT` data into table. We create the table once and we can add more values into it without having to create the table over and over again. 
 
-- Seeding is important when working on a team because the team needs to know if a new data has been added to the database otherwise there will be a bug if nobody knows what has been added by each on in a team. That way they can see the rows and if something goes worng they can see where the issue is to fix it. 
+- Seeding is important when working on a team because every developer needs to work with the same data. Without it, one person's database could look completely different from the other's, which makes it hard to test features. 
 
 ## Question 5
 
